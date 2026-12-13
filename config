@@ -1,0 +1,44 @@
+# View https://wiki.archlinux.org/title/Newsboat for setup
+auto-reload yes
+reload-time 120
+reload-threads 10
+
+# jk - move up/down
+unbind-key j
+unbind-key k
+bind-key j down
+bind-key k up
+
+# hl - move in/out of feeds/articles
+bind-key h quit
+bind-key l open
+
+# q quits the program
+unbind-key q
+bind-key q hard-quit
+
+# g/G to go to top/bottom
+unbind-key g
+unbind-key G
+bind-key g home
+bind-key G end
+
+# f to follow links (like qutebrowser)
+unbind-key f
+bind-key f goto-url
+
+# solarized
+color background         default   default
+color listnormal         default   default
+color listnormal_unread  default   default
+color listfocus          black     cyan
+color listfocus_unread   black     cyan
+color info               default   black
+color article            default   default
+
+# highlights
+highlight article "^(Title):.*$" blue default
+highlight article "https?://[^ ]+" red default
+highlight article "\\[image\\ [0-9]+\\]" green default
+
+macro m set browser "mpv %u" ; open-in-browser ; set browser "elinks %u"
